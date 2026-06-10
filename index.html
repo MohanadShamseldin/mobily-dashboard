@@ -174,11 +174,11 @@ try{
 
 // REMOTE JSON URL - set this to your OneDrive direct download link
 // Leave as "" to use embedded data or local server
-var REMOTE_JSON_URL = "";
+var REMOTE_JSON_URL = "https://MohanadShamseldin.github.io/mobily-dashboard/dashboard_data.json"; // GitHub Pages - auto-updated
 var MANAGER_MODE = false; // set to true in manager version - hides admin buttons
 
 // Restore saved URL from localStorage
-(function(){ try{ var s=localStorage.getItem("mobily_json_url"); if(s) REMOTE_JSON_URL=s; }catch(e){} })();
+// localStorage URL restore disabled - using GitHub Pages URL above;
 
 var ST = {tab:"overview", drill:null, lookupResult:null, dataSource:"embedded", dataMeta:{}, lastExcelFile:"", lastExcelDate:"", lastExcelTotal:0};
 

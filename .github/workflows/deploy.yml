@@ -1,0 +1,40 @@
+name: Build and Deploy Dashboard
+
+on:
+  push:
+    branches: [main]
+    paths: ["*.xlsx", "*.xls"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  build-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install openpyxl pandas
+      - run: python convert_excel.py
+      - uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./dist
+          publish_branch: gh-pages
+      - name: Email managers
+        uses: dawidd6/action-send-mail@v3
+        with:
+          server_address: smtp.gmail.com
+          server_port: 587
+          username: ${{ secrets.SMTP_USER }}
+          password: ${{ secrets.SMTP_PASS }}
+          subject: "Mobily Dashboard Updated"
+          to: manager@ericsson.com
+          body: |
+            Dashboard updated. View at:
+            https://MohanadShamseldin.github.io/mobily-dashboard/
